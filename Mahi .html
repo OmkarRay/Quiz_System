@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #43e97b, #38f9d7);
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            padding: 20px;
+            font-size: 26px;
+            font-weight: bold;
+            background: rgba(0,0,0,0.3);
+            color: white;
+        }
+
+        .quiz-box {
+            background: white;
+            color: black;
+            width: 50%;
+            margin: 80px auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        .option {
+            display: block;
+            margin: 10px 0;
+            padding: 10px;
+            background: #f1f1f1;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .option:hover {
+            background: #ddd;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            border: none;
+            background: #4facfe;
+            color: white;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #007bff;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    🧠 Online Quiz System
+</header>
+
+<div class="quiz-box">
+    <h2 id="question">Question will appear here</h2>
+
+    <div id="options"></div>
+
+    <button onclick="nextQuestion()">Next</button>
+</div>
+
+<script>
+    const quiz = [
+        {
+            question: "What is the capital of India?",
+            options: ["Mumbai", "Delhi", "Kolkata", "Chennai"],
+            answer: "Delhi"
+        },
+        {
+            question: "Which is used for web development?",
+            options: ["Python", "HTML", "C++", "Java"],
+            answer: "HTML"
+        },
+        {
+            question: "Father of Computer?",
+            options: ["Newton", "Einstein", "Charles Babbage", "Tesla"],
+            answer: "Charles Babbage"
+        }
+    ];
+
+    let index = 0;
+    let score = 0;
+
+    function loadQuestion() {
+        let q = quiz[index];
+        document.getElementById("question").innerText = q.question;
+
+        let optionsHTML = "";
+        q.options.forEach(opt => {
+            optionsHTML += `<div class="option" onclick="checkAnswer('${opt}')">${opt}</div>`;
+        });
+
+        document.getElementById("options").innerHTML = optionsHTML;
+    }
+
+    function checkAnswer(selected) {
+        if (selected === quiz[index].answer) {
+            score++;
+            alert("Correct!");
+        } else {
+            alert("Wrong!");
+        }
+    }
+
+    function nextQuestion() {
+        index++;
+        if (index < quiz.length) {
+            loadQuestion();
+        } else {
+            document.querySelector(".quiz-box").innerHTML =
+                `<h2>Quiz Finished 🎉</h2>
+                 <p>Your Score: ${score}/${quiz.length}</p>`;
+        }
+    }
+
+    loadQuestion();
+</script>
+
+</body>
+</html>
